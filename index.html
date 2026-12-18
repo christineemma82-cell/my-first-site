@@ -1,33 +1,358 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My first website</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f1ec;
-      color: #222;
-      max-width: 600px;
-      margin: 60px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-    }
-    h1 { color: #1f4e79; }
-    .note {
-      background: white;
-      border-left: 5px solid #1f4e79;
-      padding: 15px 20px;
-      border-radius: 6px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Oak</title>
+<meta name="claude:search" content="Website for a premium café bar opening in Kent, with a tabbed food and drinks menu that changes photo with each section, occasions it suits, service promises, a founder story and a register-interest form. Dark and moody, built from real photographs of low-lit wood, stone, candles, cocktails and gastro dishes. Like a boutique cocktail bar or restaurant homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: warm smoke-brown ground, walnut panels, candle-amber accent, stone text. Real low-light photography carries the mood; a fine grain sits over everything. */
+:root{color-scheme:dark;--smoke:#14100c;--walnut:#231912;--oak:#3a2a1e;--amber:#d9a066;--stone:#ece2d3;--ash:#b4a693;--line:rgba(217,160,102,.28)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--smoke);color:var(--stone);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,52px)}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--amber);color:var(--stone);text-decoration:none;font:400 16px Jost,sans-serif;background:none;cursor:pointer;transition:background .2s,color .2s}
+.btn.solid,.btn:hover{background:var(--amber);color:#1a0f06}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.note{font-size:13px;color:var(--ash)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <p>This is the first web page I've built myself.</p>
-  <div class="note">
-    <p>Built by Christine, December 2026.</p>
+
+<style>
+header{position:fixed;inset:0 0 auto;z-index:10;transition:background .3s}
+header.solid{background:rgba(20,16,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{font-family:"Instrument Serif",serif;font-size:28px;text-decoration:none;letter-spacing:.01em}
+.logo i{color:var(--amber)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:400}
+nav a:not(.btn):hover{color:var(--amber)}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+</style>
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">Ember <i>&amp; Oak</i></a>
+    <nav aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#service">Service</a>
+      <a href="#founder">Our story</a>
+      <a class="btn solid" href="#visit">Book a table</a>
+    </nav>
   </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:#0d0a07}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,10,7,.55) 0%,rgba(13,10,7,0) 30%,rgba(13,10,7,.35) 55%,rgba(13,10,7,.95) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,88px)}
+.hero h1{font-size:clamp(46px,7.5vw,92px);max-width:13ch;margin-bottom:22px}
+.hero p{font-size:19px;max-width:44ch;color:var(--stone);opacity:.9;margin:0 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+</style>
+<section class="hero" id="top">
+  <img src="img/hero.jpg" alt="A low-lit bar with stone walls, amber pendant lights and dark wooden tables" fetchpriority="high">
+  <div class="wrap">
+    <h1>Long lunches, good meetings and late conversations</h1>
+    <p>A café bar in Kent serving gastro plates, specialty coffee and premium spirits, wine and cocktails, all brought to your table.</p>
+    <div class="cta">
+      <a class="btn solid" href="#menu">See the menu</a>
+      <a class="btn" href="#visit">Book a table</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.occasions{padding:clamp(64px,9vw,120px) 0}
+.occasions .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.occasions .head p{max-width:42ch;margin:0;color:var(--ash)}
+.occ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.occ article{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--walnut)}
+.occ img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
+.occ article::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,0) 40%,rgba(20,16,12,.92))}
+.occ div{position:absolute;inset:auto 0 0;z-index:1;padding:clamp(18px,2.4vw,30px)}
+.occ h3{font-size:32px;margin-bottom:8px}
+.occ p{margin:0;color:var(--stone);opacity:.88;font-size:16px}
+@media(max-width:820px){.occ{grid-template-columns:minmax(0,1fr)}.occ article{aspect-ratio:4/3}}
+</style>
+<section class="occasions" aria-labelledby="occ-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="occ-h">One room, from morning coffee to last orders</h2>
+      <p>Wood, stone, leather and low light. A place you'll happily take a client at eleven and friends at eight.</p>
+    </div>
+    <div class="occ">
+      <article>
+        <img src="img/meetings.jpg" alt="Wooden tables set with glassware in warm afternoon light" loading="lazy">
+        <div><h3>Business meetings</h3><p>Quiet corner tables you can book by the hour, with sockets, fast Wi-Fi and coffee kept coming.</p></div>
+      </article>
+      <article>
+        <img src="img/friends.jpg" alt="Friends talking at a warmly lit bar lined with bottles" loading="lazy">
+        <div><h3>Catching up with friends</h3><p>Sharing plates and a cocktail list worth working through. Nobody will hurry you out.</p></div>
+      </article>
+      <article>
+        <img src="img/evenings.jpg" alt="A candlelit dining room under glass chandeliers" loading="lazy">
+        <div><h3>Evenings and occasions</h3><p>Birthdays, date nights and team dinners, with private hire of a corner or the whole room.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.menu{background:var(--walnut);padding:clamp(64px,9vw,120px) 0;border-block:1px solid var(--line)}
+.menu .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:30px}
+.menu .top p{margin:10px 0 0;color:var(--ash);max-width:52ch}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;min-height:48px;padding:0 18px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ash);font:400 16px Jost,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--stone);border-bottom-color:var(--amber)}
+.tabs button:hover{color:var(--stone)}
+.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);margin-top:36px;align-items:start}
+.mphoto{position:sticky;top:96px;aspect-ratio:4/5;overflow:hidden;background:var(--oak)}
+.mphoto img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.mphoto figcaption{position:absolute;left:0;bottom:0;padding:14px 18px;font-size:13px;color:var(--stone);background:linear-gradient(0deg,rgba(20,16,12,.85),transparent);width:100%}
+.intro{margin:0 0 6px;color:var(--amber);font-family:"Instrument Serif",serif;font-style:italic;font-size:22px}
+.dish{padding:18px 0;border-bottom:1px solid var(--line)}
+.dish .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.dish h3{font-size:25px}
+.dish .price{font-weight:400;color:var(--amber);white-space:nowrap}
+.dish p{margin:4px 0 0;color:var(--ash);font-size:16px}
+.tag{font:400 13px Jost,sans-serif;color:var(--ash);margin-left:10px;vertical-align:middle}
+.menu .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:24px}
+@media(max-width:820px){.mgrid{grid-template-columns:minmax(0,1fr)}.mphoto{position:relative;top:0;aspect-ratio:16/10}}
+</style>
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2 id="menu-h">The menu</h2>
+        <p>Brunch until 11.30, then gastro plates all day. Everything is served at your table.</p>
+      </div>
+      <p class="note">Sample menu and prices for the preview.</p>
+    </div>
+    <div class="tabs scroll" role="tablist" aria-label="Menu sections" id="tabs"></div>
+    <div class="mgrid">
+      <figure class="mphoto" style="margin:0"><img id="mimg" src="img/plates.jpg" alt=""><figcaption id="mcap"></figcaption></figure>
+      <div id="panel" role="tabpanel"></div>
+    </div>
+    <div class="foot">
+      <p class="note">v vegetarian, vg vegan, gf gluten free</p>
+      <p class="note">Tell us about any allergies and we'll talk you through every dish.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.service{padding:clamp(64px,9vw,120px) 0}
+.service .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.service .ph{aspect-ratio:4/5;overflow:hidden}
+.service .ph img{width:100%;height:100%;object-fit:cover}
+.service .lead{color:var(--ash);margin:18px 0 26px;max-width:44ch}
+.promises{list-style:none;margin:0;padding:0}
+.promises li{padding:18px 0;border-top:1px solid var(--line)}
+.promises li:last-child{border-bottom:1px solid var(--line)}
+.promises b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:25px;color:var(--amber);line-height:1.2;margin-bottom:2px}
+@media(max-width:820px){.service .wrap{grid-template-columns:minmax(0,1fr)}.service .ph{aspect-ratio:16/10}}
+</style>
+<section class="service" id="service" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="ph"><img src="img/service.jpg" alt="An old fashioned cocktail on a dark wooden bar" loading="lazy"></div>
+    <div>
+      <h2 id="svc-h">Looked after from the moment you arrive</h2>
+      <p class="lead">Premium means more than what's in the glass. It's being greeted properly, never waiting to order and leaving feeling better than when you came in.</p>
+      <ul class="promises">
+        <li><b>Table service throughout</b>Sit down and we come to you. No queueing at the bar, no app to download.</li>
+        <li><b>A team that knows the list</b>Ask for a wine with your sea bass or a whisky to finish, and get a real recommendation.</li>
+        <li><b>Tables you can count on</b>Book ahead for meetings and occasions and your table will be ready and waiting.</li>
+        <li><b>Private hire</b>Take a corner or the whole room for celebrations, launches and team dinners, with a menu planned with you.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.founder{background:var(--walnut);padding:clamp(64px,9vw,120px) 0;border-block:1px solid var(--line)}
+.founder .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.founder p{margin:0 0 16px;max-width:60ch}
+.founder .sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;color:var(--amber);margin-top:10px}
+.portrait{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--oak)}
+.portrait img{width:100%;height:100%;object-fit:cover;opacity:.45}
+.portrait span{position:absolute;inset:auto 0 0;padding:16px 18px;font-size:14px;color:var(--stone)}
+@media(max-width:820px){.founder .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:420px}}
+</style>
+<section class="founder" id="founder" aria-labelledby="f-h">
+  <div class="wrap">
+    <div>
+      <h2 id="f-h" style="margin-bottom:26px">An idea Christine couldn't let go of</h2>
+      <p>Christine Holding has spent around ten years co-running a growing Kent business, where her job has always been the part customers feel: how they're welcomed, how they're kept informed and how well they're looked after once the work is done.</p>
+      <p>Ember &amp; Oak grew out of a simple frustration. Kent had plenty of places to grab a coffee and plenty of places to drink, but very few where you'd happily take a client at eleven, meet friends at three and stay on for a proper cocktail at eight.</p>
+      <p>So she set out to build one: warm, low-lit rooms of wood, stone and leather, food cooked with care, a drinks list chosen bottle by bottle, and service that makes every guest feel expected. As a personal licence holder, she oversees the bar herself.</p>
+      <p class="sig">Christine Holding, founder</p>
+    </div>
+    <div class="portrait">
+      <img src="img/founder.jpg" alt="" loading="lazy">
+      <span>Your portrait goes here</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.visit{position:relative;padding:clamp(72px,10vw,140px) 0;background:#0d0a07}
+.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visit::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(13,10,7,.92) 0%,rgba(13,10,7,.7) 55%,rgba(13,10,7,.45) 100%)}
+.visit .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hours{list-style:none;padding:0;margin:26px 0 8px;max-width:420px}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours span:last-child{color:var(--amber)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:rgba(20,16,12,.88);padding:clamp(22px,4vw,38px);border:1px solid var(--line);backdrop-filter:blur(4px)}
+form h3{grid-column:1/-1;font-size:32px}
+label{display:grid;gap:6px;font-size:15px;color:var(--ash)}
+.full{grid-column:1/-1}
+input,select{font:16px Jost,sans-serif;min-height:48px;padding:0 12px;background:var(--walnut);color:var(--stone);border:1px solid var(--line);border-radius:0}
+#ok{grid-column:1/-1;margin:0;color:var(--amber)}
+@media(max-width:820px){.visit .wrap,form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="visit" id="visit" aria-labelledby="v-h">
+  <img src="img/visit.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div>
+      <h2 id="v-h">Opening soon in Kent</h2>
+      <p style="color:var(--stone);opacity:.85;max-width:40ch;margin:16px 0 0">We're choosing our home now. Register your interest and you'll be first to hear the address and first to book.</p>
+      <ul class="hours" aria-label="Planned opening hours">
+        <li><span>Monday to Thursday</span><span>8am to 11pm</span></li>
+        <li><span>Friday and Saturday</span><span>8am to midnight</span></li>
+        <li><span>Sunday</span><span>9am to 6pm</span></li>
+      </ul>
+      <p class="note">Planned hours, shown as a sample.</p>
+    </div>
+    <form id="interest" novalidate>
+      <h3>Register your interest</h3>
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>Most likely to visit for
+        <select id="f-occasion" name="occasion">
+          <option>Business meetings</option><option>Meeting friends</option><option>Evenings out</option><option>Private hire</option>
+        </select>
+      </label>
+      <label>Usual group size
+        <select id="f-size" name="size">
+          <option>1 to 2</option><option>3 to 6</option><option>7 to 12</option><option>More than 12</option>
+        </select>
+      </label>
+      <button class="btn solid full" type="submit">Register interest</button>
+      <p id="ok" role="status"></p>
+      <p class="note full" style="margin:0">Preview only: this form doesn't send anywhere yet.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:#0d0a07;padding:44px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ash)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;color:var(--stone)}
+footer p{margin:4px 0}
+</style>
+<footer>
+  <div class="wrap">
+    <div><b>Ember &amp; Oak</b><p>Café bar, opening in Kent</p></div>
+    <div><p>We operate Challenge 25. Please drink responsibly.</p><p>Sample photography from Unsplash. &copy; 2026 Ember &amp; Oak</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const menu=[
+ {name:'Brunch',img:'brunch',alt:'A latte with leaf art on a dark wooden table',intro:'Served until 11.30',items:[
+  ['Eggs royale','Oak-smoked salmon, poached eggs, hollandaise, toasted muffin','£13.50',''],
+  ['The full English','Kent pork sausage, smoked bacon, black pudding, mushrooms, roast tomato, hash brown, eggs your way','£15.50',''],
+  ['Smashed avocado','Chilli, lime and feta on sourdough with poached eggs','£12.50','v'],
+  ['Brioche French toast','Poached rhubarb, vanilla mascarpone, toasted pistachio','£11','v']]},
+ {name:'Small plates',img:'plates',alt:'Cured meats, bread and vegetables on a wooden board',intro:'For sharing, or two or three as a meal',items:[
+  ['Whitstable oysters','Shallot vinegar, lemon, Tabasco. Three or six','£10 / £19','gf'],
+  ['Burrata','Heritage tomatoes, basil oil, grilled sourdough','£11','v'],
+  ['Salt and pepper squid','Lime and garlic aioli','£9.50',''],
+  ['Korean fried chicken','Gochujang glaze, sesame, spring onion','£9.50',''],
+  ['Charcuterie board','Cured meats, pickles, olives, sourdough. To share','£16',''],
+  ['Truffle and parmesan fries','Rosemary salt','£6.50','v']]},
+ {name:'Mains',img:'mains',alt:'A chargrilled steak in a cast iron pan with chips and rosemary',intro:'Served from noon',items:[
+  ['Pan-roasted sea bass','Crushed new potatoes, samphire, beurre blanc','£24','gf'],
+  ['8oz flat iron steak','Triple-cooked chips, peppercorn sauce, dressed leaves','£26','gf'],
+  ['Braised beef short rib','Buttered mash, glazed carrots, red wine jus','£27','gf'],
+  ['Chargrilled chicken Caesar','Baby gem, anchovy, parmesan crisp, sourdough croutons','£16',''],
+  ['Wild mushroom risotto','Truffle, aged parmesan, crispy sage','£18','v']]},
+ {name:'Sweet',img:'sweet',alt:'Freshly baked pastries on a dark plate',intro:'Plus cakes from the counter all day',items:[
+  ['Sticky toffee pudding','Salted caramel, clotted cream ice cream','£9','v'],
+  ['Dark chocolate delice','Raspberries, crème fraîche','£9.50','v'],
+  ['Today\u2019s cakes','Baked fresh each morning. Ask your server','£5.50','v'],
+  ['Kentish cheese plate','Three local cheeses, chutney, crackers','£12','v']]},
+ {name:'Coffee and tea',img:'coffee',alt:'Two espresso shots pouring from a machine',intro:'Single-origin espresso, oat and other milks at no extra cost',items:[
+  ['Espresso','Single or double','£3',''],
+  ['Flat white','','£3.80',''],
+  ['Latte or cappuccino','','£3.90',''],
+  ['Hot chocolate','70% dark chocolate, steamed milk','£4.50','v'],
+  ['Loose-leaf tea','English breakfast, Earl Grey, green, mint, chamomile','£3.80','vg']]},
+ {name:'Cocktails',img:'cocktails',alt:'An amber cocktail on a wooden tray in a dark bar',intro:'Made at the bar and brought to your table',items:[
+  ['The Ember','Bourbon, honey, orange bitters, smoked over oak','£13',''],
+  ['Espresso martini','Vodka, coffee liqueur, fresh espresso','£12',''],
+  ['Smoked Negroni','Gin, Campari, sweet vermouth, blood orange, oak smoke','£12',''],
+  ['Kentish rhubarb spritz','Rhubarb gin, prosecco, soda, ginger','£11',''],
+  ['Garden and tonic','Alcohol-free botanical spirit, cucumber, premium tonic','£7','vg']]},
+ {name:'Wine and fizz',img:'wine',alt:'A candle and wine glasses on a low-lit table',intro:'Glass (175ml) or bottle',items:[
+  ['English sparkling, Kent','Traditional method, crisp and toasty','£12 / £58','vg'],
+  ['Champagne','Brut, by the bottle','£75',''],
+  ['Picpoul de Pinet','Bright, citrus, perfect with oysters','£8.50 / £34','vg'],
+  ['Sancerre','Loire sauvignon blanc, mineral and fresh','£12 / £48','vg'],
+  ['Provence rosé','Pale, dry and delicate','£9 / £36','vg'],
+  ['Malbec, Mendoza','Plum, spice, made for steak','£9 / £36','vg']]},
+ {name:'Spirits',img:'spirits',alt:'A glass of whisky with a wisp of smoke',intro:'Chosen bottle by bottle. Ask about our pours of the month',items:[
+  ['Single malt Scotch','Islay, Speyside and Highland','from £8',''],
+  ['Japanese whisky','Blended and single malt','from £10',''],
+  ['Small-batch gin','With a tonic paired to each','from £9',''],
+  ['Aged rum','Caribbean and Central American','from £8',''],
+  ['Cognac and Armagnac','VSOP to XO','from £10','']]}
+];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel'),mimg=document.getElementById('mimg'),mcap=document.getElementById('mcap');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+menu.forEach(m=>{const i=new Image();i.src='img/'+m.img+'.jpg'});
+let cur=1;try{const s=localStorage.getItem('vl-tab');if(s!==null&&menu[+s])cur=+s}catch(e){}
+function show(i){
+ cur=i;try{localStorage.setItem('vl-tab',i)}catch(e){}
+ tabs.innerHTML=menu.map((m,j)=>`<button role="tab" id="t${j}" aria-selected="${j===i}" tabindex="${j===i?0:-1}">${esc(m.name)}</button>`).join('');
+ const m=menu[i];
+ panel.setAttribute('aria-labelledby','t'+i);
+ mimg.src='img/'+m.img+'.jpg';mimg.alt=m.alt;mcap.textContent=m.name;
+ panel.innerHTML=`<p class="intro">${esc(m.intro)}</p>${m.items.map(([n,d,p,t])=>`<div class="dish"><div class="row"><h3>${esc(n)}${t?`<span class="tag">${t}</span>`:''}</h3><span class="price">${esc(p)}</span></div>${d?`<p>${esc(d)}</p>`:''}</div>`).join('')}`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1))});
+tabs.addEventListener('keydown',e=>{
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ const n=(cur+(e.key==='ArrowRight'?1:-1)+menu.length)%menu.length;show(n);
+ const b=document.getElementById('t'+n);b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'});
+});
+show(cur);
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const form=document.getElementById('interest'),ok=document.getElementById('ok');
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=document.getElementById('f-name').value.trim(),email=document.getElementById('f-email').value.trim();
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){ok.textContent='Add your name and a valid email address to register.';return}
+ ok.textContent=`Thanks, ${name}. In the live site this would add you to the opening list.`;
+ form.reset();
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
